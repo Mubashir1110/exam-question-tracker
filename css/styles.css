@@ -1,0 +1,10 @@
+.filter-btn.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.card-revised {
+  border-left: 4px solid #16a34a;
+  background-color: #f8fafc;
+}

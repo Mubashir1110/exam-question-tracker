@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Question Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Exam Question Tracker</h1>
+        <p class="text-sm text-slate-600">Organize 10-mark and 15-mark answers and practice on a timer</p>
+      </div>
+      <div id="stats-badge" class="bg-white px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium">
+        Revised: 0 / 0
+      </div>
+    </header>
+
+    <div id="timer-bar" class="hidden bg-slate-900 text-white px-5 py-3 rounded-lg mb-6 flex items-center justify-between">
+      <div>
+        <span class="text-xs uppercase tracking-wider text-slate-400 block">Practicing</span>
+        <span id="timer-topic" class="font-medium text-sm"></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="timer-display" class="text-2xl font-mono font-bold">15:00</span>
+        <button id="stop-timer-btn" class="bg-rose-600 hover:bg-rose-700 text-xs px-3 py-1.5 rounded font-medium">Stop</button>
+      </div>
+    </div>
+
+    <form id="question-form" class="bg-white p-5 rounded-xl border border-slate-200 mb-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
+      <input id="q-text" type="text" placeholder="Enter exam question (Press N to focus)" required
+        class="sm:col-span-2 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-slate-600">
+      <input id="q-subject" type="text" placeholder="Subject (e.g. OS, Web Dev)" required
+        class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-slate-600">
+      <div class="flex gap-2">
+        <select id="q-marks" class="border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white flex-1">
+          <option value="10">10 Marks</option>
+          <option value="15">15 Marks</option>
+        </select>
+        <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Add
+        </button>
+      </div>
+    </form>
+
+    <div class="flex flex-wrap gap-2 mb-5" id="filter-group">
+      <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white">All</button>
+      <button data-filter="10" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200">10-Mark</button>
+      <button data-filter="15" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200">15-Mark</button>
+      <button data-filter="pending" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200">Needs Revision</button>
+    </div>
+
+    <div id="question-list" class="space-y-3"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
