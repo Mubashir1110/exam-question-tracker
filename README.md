@@ -8,5 +8,9 @@ A browser-based study tool to organize 10-mark and 15-mark university exam quest
 - Saves all questions and completion status in the browser using localStorage
 - Keyboard shortcuts: press N to focus the new question box, Esc to stop the timer
 
+## Live Demo
+https://mubashir1110.github.io/exam-question-tracker/
+
 ## How to Run
-Open the live GitHub Pages link or download the files and open `index.html` in any web browser.
+Open the live demo link above or download the files and open `index.html` in any web browser.
+
